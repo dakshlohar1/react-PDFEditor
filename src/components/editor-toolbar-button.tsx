@@ -1,6 +1,6 @@
 import { Button, Icon, Tooltip } from '@chakra-ui/react';
 import { FC, useCallback } from 'react';
-import { Colors } from '../../../utils/theme/colors';
+import { Colors } from '../utils/theme/colors';
 import { PrimaryToolbarItem } from '../constants';
 
 export type PDFEditorToolbarButtonProps = {

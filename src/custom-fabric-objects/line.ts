@@ -54,14 +54,7 @@ fabric.EditorLine = fabric.util.createClass(fabric.Polygon, {
         this.set(k, v);
       });
     } else {
-      //  do nothing for line and arrow in-case of rotation
-      if (key === 'clockwise') {
-        return;
-      } else if (key === 'anticlockwise') {
-        return;
-      } else {
-        commonSetter.call(this, key, value);
-      }
+      commonSetter.call(this, key, value);
       this.setCoords();
       this.canvas?.requestRenderAll();
       return this;

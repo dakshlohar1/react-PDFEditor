@@ -28,23 +28,31 @@ export const SubToolBarButton: FC<SubToolBarButtonComponentProps> = ({
   valueClipper,
 }) => {
   const disabled = typeof isDisabled === 'function' ? isDisabled() : isDisabled;
+  const isActionTool = valueAccessor === 'clockwise' || valueAccessor === 'anticlockwise';
   const [isSelected, setIsSelected] = useState(
-    !!(
-      defaultValues?.[valueAccessor] &&
-      !!valueClipper?.[
-        defaultValues?.[valueAccessor]?.toString() as BooleanString
-      ]
-    ),
+    !isActionTool &&
+      !!(
+        defaultValues?.[valueAccessor] &&
+        !!valueClipper?.[
+          defaultValues?.[valueAccessor]?.toString() as BooleanString
+        ]
+      ),
   );
   const { eventBus } = useToolbar();
 
   const handleClick = useCallback(() => {
     if (!disabled) {
-      setIsSelected(!isSelected);
-      const value = valueClipper?.[isSelected.toString() as BooleanString];
-      eventBus.dispatch(onChangeEvent, {
-        [valueAccessor]: value || !isSelected,
-      });
+      if (isActionTool) {
+        eventBus.dispatch(onChangeEvent, {
+          [valueAccessor]: true,
+        });
+      } else {
+        setIsSelected(!isSelected);
+        const value = valueClipper?.[isSelected.toString() as BooleanString];
+        eventBus.dispatch(onChangeEvent, {
+          [valueAccessor]: value || !isSelected,
+        });
+      }
     }
   }, [
     disabled,
@@ -53,14 +61,15 @@ export const SubToolBarButton: FC<SubToolBarButtonComponentProps> = ({
     eventBus,
     valueClipper,
     valueAccessor,
+    isActionTool,
   ]);
 
   useUpdateEffect(() => {
-    if (defaultValues?.[valueAccessor] !== undefined) {
+    if (!isActionTool && defaultValues?.[valueAccessor] !== undefined) {
       // explicit type conversion to boolean assuming whatever the value it will always be based on value accessor
       setIsSelected(!!defaultValues?.[valueAccessor]);
     }
-  }, [defaultValues?.[valueAccessor], valueAccessor, eventBus, onChangeEvent]);
+  }, [defaultValues?.[valueAccessor], valueAccessor, eventBus, onChangeEvent, isActionTool]);
 
   /**
    * if defaultValues is not explicitly defined by developer

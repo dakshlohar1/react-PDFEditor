@@ -87,10 +87,9 @@ export const PDFNavigator = ({
         label='Skip to Start'
       />
       <NavigatorButton
-        leftIcon={<Icon as={PreviousIcon} />}
         onClick={onPrevious}
         label=''
-        children='Previous'
+        children={<Icon as={PreviousIcon} />}
       />
       <Flex alignItems='center' px='1'>
         <NumberInput
@@ -112,10 +111,10 @@ export const PDFNavigator = ({
         </Text>
       </Flex>
       <NavigatorButton
-        rightIcon={<Icon as={NextIcon} />}
+
         onClick={onNext}
         label=''
-        children='Next'
+        children={<Icon as={NextIcon} />}
       />
       <NavigatorButton
         icon={<Icon as={SkipToEndIcon} />}

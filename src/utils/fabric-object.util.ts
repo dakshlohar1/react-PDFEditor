@@ -35,14 +35,15 @@ export function applyPolygonControls(
     this.controls = reduce(
       points,
       (memo, _, index) => {
-        memo[`p${index}`] = new fabric.Control({
+        const idx = Number(index);
+        memo[`p${idx}`] = new fabric.Control({
           positionHandler: this.polygonPositionHandler,
           actionHandler: this.anchorWrapper(
-            index > 0 ? index - 1 : lastControl,
+            idx > 0 ? idx - 1 : lastControl,
             this.actionHandler,
           ),
           actionName: 'modifyPolygon',
-          pointIndex: index,
+          pointIndex: idx,
         });
         return memo;
       },
@@ -58,13 +59,15 @@ export function commonSetter(this: any, key: string | object, value: any) {
     });
   } else {
     if (key === 'clockwise') {
-      const currentAngle = this.get('angle');
+      const currentAngle = this.get('angle') || 0;
       const newAngle = (currentAngle + 90) % 360;
       this.rotate(newAngle);
+      this.setCoords();
     } else if (key === 'anticlockwise') {
-      const currentAngle = this.get('angle');
+      const currentAngle = this.get('angle') || 0;
       const newAngle = (currentAngle - 90 + 360) % 360;
       this.rotate(newAngle);
+      this.setCoords();
     } else if (key === 'strokeColor') {
       this.set('stroke', value);
     } else {

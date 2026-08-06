@@ -195,6 +195,7 @@ export const fabricCanvasReducer = (
       fabricCanvas.requestRenderAll();
       return {
         ...state,
+        activeObject: null,
         isTextSelectMode: false,
         isDrawing: false,
         isHandMode: true,
@@ -214,6 +215,7 @@ export const fabricCanvasReducer = (
       fabricCanvas.requestRenderAll();
       return {
         ...state,
+        activeObject: null,
         isDrawing: false,
         isHandMode: false,
         isTextSelectMode: true,
@@ -233,6 +235,7 @@ export const fabricCanvasReducer = (
       fabricCanvas.requestRenderAll();
       return {
         ...state,
+        activeObject: null,
         isHandMode: false,
         isTextSelectMode: false,
         isSelectMode: true,
@@ -251,6 +254,7 @@ export const fabricCanvasReducer = (
       fabricCanvas.requestRenderAll();
       return {
         ...state,
+        activeObject: null,
         isDrawing: true,
         isHandMode: false,
         isTextSelectMode: false,
@@ -277,6 +281,7 @@ export const fabricCanvasReducer = (
       fabricCanvas.requestRenderAll();
       return {
         ...state,
+        activeObject: drawnObject || null,
         isDrawing: false,
         isHandMode: false,
         isTextSelectMode: false,

@@ -2,7 +2,7 @@ import { fabric } from 'fabric';
 import { Dispatch, useCallback, useContext, useEffect, useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 
-import { UserDetailsContext } from '../../../hoc/context/user-details.context';
+import { UserDetailsContext } from '../hoc/context/user-details.context';
 import {
   FabricObjectTypes,
   PrimaryTool,

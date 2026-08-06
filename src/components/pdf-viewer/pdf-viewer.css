@@ -1,0 +1,19 @@
+.react-pdf__Page {
+  position: relative;
+}
+
+.react-pdf__Page__canvas {
+  display: block;
+  margin: 0 auto;
+}
+
+.deselect-text {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.deselect-text .textLayer {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}

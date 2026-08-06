@@ -9,12 +9,12 @@ import {
   useRef,
   useState,
 } from 'react';
-import { Document, Page } from 'react-pdf';
-import {
-  File,
-  OnItemClickArgs,
-  OnPageLoadSuccess,
-} from 'react-pdf/dist/cjs/shared/types';
+import { Document, Page, pdfjs } from 'react-pdf';
+import 'react-pdf/dist/esm/Page/TextLayer.css';
+import 'react-pdf/dist/esm/Page/AnnotationLayer.css';
+import './pdf-viewer.css';
+
+pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
 import { copyArrayBuffer } from '../../utils';
 import { PDFViewerToolbarWrapper } from './components';
@@ -31,7 +31,7 @@ export type PDFViewerRef = {
   scale: number;
   setScale: Dispatch<SetStateAction<number>>;
 };
-export type PDFViewerFile = string | File | null;
+export type PDFViewerFile = ComponentProps<typeof Document>['file'];
 
 export type PDFPageDimension = {
   /**
@@ -65,7 +65,7 @@ export type PDFViewerProps = {
 };
 
 export const PDFViewer: React.FC<PDFViewerProps> = ({
-  file = 'https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf',
+  file = 'https://raw.githubusercontent.com/mozilla/pdf.js/ba2edeae/web/compressed.tracemonkey-pldi-09.pdf',
   onPageChange,
   documentProps,
   pageProps,
@@ -114,8 +114,8 @@ export const PDFViewer: React.FC<PDFViewerProps> = ({
     [documentProps],
   );
   // Callback called when (new)page is loaded, used for setting page viewport
-  const onPageLoadSuccess: OnPageLoadSuccess = useCallback(
-    page => {
+  const onPageLoadSuccess = useCallback(
+    (page: any) => {
       if (containerViewport.width) {
         // const viewport = page.getViewport({ scale });
         setPageViewport({
@@ -217,7 +217,7 @@ export const PDFViewer: React.FC<PDFViewerProps> = ({
   }, [file]);
 
   const onPDFItemClick = useCallback(
-    (data: OnItemClickArgs) => {
+    (data: { pageNumber: number }) => {
       // INFO: This is used to navigate to the page where the item is actually present
       // it will called when reference to the item is clicked like: table or index
       gotoPage(data.pageNumber);

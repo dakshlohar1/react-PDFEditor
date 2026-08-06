@@ -372,13 +372,15 @@ fabric.RectTextBox = fabric.util.createClass(fabric.Group, {
         // INFO: - Need to update the left and top of text element
         this._calculateTextWidthAndLeftOnStrokeWidthChange();
       } else if (key === 'clockwise') {
-        const currentAngle = this.get('angle');
+        const currentAngle = this.get('angle') || 0;
         const newAngle = (currentAngle + 90) % 360;
         this.rotate(newAngle);
+        this.setCoords();
       } else if (key === 'anticlockwise') {
-        const currentAngle = this.get('angle');
+        const currentAngle = this.get('angle') || 0;
         const newAngle = (currentAngle - 90 + 360) % 360;
         this.rotate(newAngle);
+        this.setCoords();
       } else if (key === 'width') {
         if (!fromTextElement) {
           this.callSuper('set', key, value);

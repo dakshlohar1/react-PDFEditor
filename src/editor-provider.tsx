@@ -12,7 +12,7 @@ import {
   useState,
 } from 'react';
 
-import { Colors } from '../../utils/theme/colors';
+import { Colors } from './utils/theme/colors';
 import { PDFViewerRef } from './components';
 import {
   DEFAULT_FUNCTION,
@@ -73,7 +73,9 @@ export const PDFEditorContext = createContext<PDFEditorContextType>({
 
 export const usePDFEditorContext = () => useContext(PDFEditorContext);
 
-export type PDFEditorProviderProps = Record<string, unknown>;
+export type PDFEditorProviderProps = {
+  children?: React.ReactNode;
+};
 
 export const PDFEditorProvider: FC<PDFEditorProviderProps> = memo(
   ({ children }) => {

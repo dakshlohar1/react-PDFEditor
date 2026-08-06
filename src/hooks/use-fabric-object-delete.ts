@@ -15,7 +15,7 @@ export type UseHandleObjectDeleteOptions = {
 };
 
 /**
- * Hook to handle object deletion using the Delete key
+ * Hook to handle object deletion using Delete or Backspace key
  * @param opt {UseHandleObjectDeleteOptions}
  */
 export const useHandleObjectDelete = (opt: UseHandleObjectDeleteOptions) => {
@@ -27,12 +27,29 @@ export const useHandleObjectDelete = (opt: UseHandleObjectDeleteOptions) => {
 
   const handler = useCallback(
     (event: KeyboardEvent) => {
-      if (event.key === 'Delete') {
+      if (event.key === 'Delete' || event.key === 'Backspace') {
+        // Do not delete object if user is focused inside an HTML input or textarea
+        const targetTag = (event.target as HTMLElement)?.tagName?.toLowerCase();
+        if (
+          targetTag === 'input' ||
+          targetTag === 'textarea' ||
+          (event.target as HTMLElement)?.isContentEditable
+        ) {
+          return;
+        }
+
         const activeObject = fabricCanvas?.getActiveObject();
-        if (activeObject) {
+
+        // Do not delete object if user is editing a fabric Textbox
+        const isEditingText =
+          activeObject &&
+          'isEditing' in activeObject &&
+          (activeObject as any).isEditing;
+
+        if (activeObject && !isEditingText) {
           onBeforeObjectDelete(activeObject);
           if (activeObject.type === 'activeSelection') {
-            // If it's a group, iterate through all objects and remove them
+            // If it's a group selection, iterate through all objects and remove them
             (activeObject as fabric.ActiveSelection).forEachObject(
               (object: fabric.Object) => fabricCanvas?.remove(object),
             );
@@ -50,8 +67,7 @@ export const useHandleObjectDelete = (opt: UseHandleObjectDeleteOptions) => {
 
   useEffect(() => {
     const deleteKey$ = fromEvent<KeyboardEvent>(document, 'keydown').pipe(
-      // TODO: Create constant for the keyboard keys
-      filter(event => event.key === 'Delete'),
+      filter(event => event.key === 'Delete' || event.key === 'Backspace'),
     );
     const subscription = deleteKey$.subscribe(handler);
     return () => {

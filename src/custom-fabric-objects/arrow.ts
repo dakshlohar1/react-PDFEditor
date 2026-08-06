@@ -34,7 +34,7 @@ fabric.Arrow = fabric.util.createClass(fabric.Polygon, {
   type: FabricObjectTypes.ARROW,
 
   initialize: function (options: IArrowOptions) {
-    options = options || {};
+    options = options || ({} as IArrowOptions);
     const DEFAULT_OPTIONS: Partial<IArrowOptions> = {
       stroke: options.strokeColor || DEFAULT_STROKE_COLOR,
       strokeWidth: options.strokeWidth || DEFAULT_STROKE_WIDTH,
@@ -67,14 +67,9 @@ fabric.Arrow = fabric.util.createClass(fabric.Polygon, {
         this.set(k, v);
       });
     } else {
-      //  do nothing for line and arrow in-case of rotation
-      if (key === 'clockwise') {
-        return;
-      } else if (key === 'anticlockwise') {
-        return;
-      } else {
-        commonSetter.call(this, key, value);
-      }
+      commonSetter.call(this, key, value);
+      this.setCoords();
+      this.canvas?.requestRenderAll();
       return this;
     }
   },

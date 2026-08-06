@@ -100,10 +100,10 @@ export const EditorToolbar: FC<EditorToolbarProps> = ({
             />
           ))}
         </Flex>
-        <Box flex='1'>
+        <Flex flex='1' justify='flex-end' align='center' pr={3}>
           {/* Developer-provided component 2 */}
           {rightComponent}
-        </Box>
+        </Flex>
       </Flex>
       <Divider />
       <SubToolbar />

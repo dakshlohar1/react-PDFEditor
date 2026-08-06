@@ -1,5 +1,5 @@
 import { Box } from '@chakra-ui/react';
-import { FC } from 'react';
+import React, { FC } from 'react';
 
 import { Z_INDEX } from '../../../constants';
 import { PDFNavigator } from '../../pdf-navigator';
@@ -16,6 +16,7 @@ export type PDFViewerToolbarWrapperProps = {
   onFitToWidth: () => void;
   onZoomIn: () => void;
   onZoomOut: () => void;
+  children?: React.ReactNode;
 };
 
 export const PDFViewerToolbarWrapper: FC<PDFViewerToolbarWrapperProps> = ({

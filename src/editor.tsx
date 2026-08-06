@@ -1,4 +1,4 @@
-import { Button, Flex } from '@chakra-ui/react';
+import { Flex, Icon, IconButton, Tooltip } from '@chakra-ui/react';
 import { fabric } from 'fabric';
 import {
   FC,
@@ -11,6 +11,8 @@ import {
 } from 'react';
 
 import { EditorToolbar, PDFViewer, PDFViewerFile } from './components';
+import { DownloadIcon } from './components/icons';
+import { Colors } from './utils/theme/colors';
 import {
   EDITOR_DEFAULT_SCALE,
   EDITOR_EMPTY_AREA_COLOR,
@@ -181,7 +183,24 @@ export const PDFEditor: FC<PDFEditorProps> = memo(
     return (
       <Flex flexDir='column' h={height} pos='relative' overflow='hidden'>
         <EditorToolbar
-          leftComponent={<Button onClick={onDownloadClick}>Download</Button>}
+          rightComponent={
+            <Tooltip label='Download PDF' hasArrow placement='bottom-end'>
+              <IconButton
+                aria-label='Download PDF'
+                icon={<Icon as={DownloadIcon} boxSize='5' />}
+                onClick={onDownloadClick}
+                variant='ghost'
+                color={Colors.colors.PDFEditorIconColor.PdfEditorToolbarIcon}
+                _hover={{
+                  bg: 'gray.100',
+                  color:
+                    Colors.colors.PDFEditorIconColor.PdfEditorToolbarIconActive,
+                }}
+                size='md'
+                mr={3}
+              />
+            </Tooltip>
+          }
         />
         {/* INFO: Container for Viewer and Canvas */}
         <Flex

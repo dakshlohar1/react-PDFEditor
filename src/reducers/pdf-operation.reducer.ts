@@ -140,7 +140,7 @@ export const pdfOperationReducer = (
                 markupType === FabricObjectTypes.ARROW
                   ? [LineEndingStyle.None, LineEndingStyle.OpenArrow]
                   : undefined;
-              annotation = factory.createLineAnnotation({
+              annotation = (factory as any).createLineAnnotation({
                 ...markupData,
                 points,
                 lineEndingStyles,
